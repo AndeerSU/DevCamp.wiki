@@ -115,3 +115,5 @@ for (const clave in persona) {
 nombre: Ana
 edad: 25
 ```
+
+---
