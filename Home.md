@@ -208,3 +208,32 @@ const datos = { ...persona, edad: 28 };
 console.log(datos); // { nombre: "Laura", edad: 28 }
 ```
 ---
+
+# 6. Programación Orientada a Objetos (POO)
+
+La POO es un paradigma de programación que organiza el código en torno a objetos. Un objeto es una entidad que combina datos (*propiedades*) y comportamientos (*métodos*). JavaScript, aunque no es puramente un lenguaje orientado a objetos, utiliza prototipos para emular este comportamiento.
+
+**Conceptos clave:**
+
+- **Clase**: Una plantilla para crear objetos. Define las propiedades y métodos comunes.
+- **Objeto**: Una instancia de una clase.
+- **Propiedades**: Las características o datos que describen a un objeto (ej. `color`, `tamaño`).
+- **Métodos**: Las acciones o comportamientos que un objeto puede realizar (ej. `moverse()`, `hablar()`).
+
+**Ejemplo de Clase en JavaScript:**
+
+```javascript
+class Coche {
+  constructor(marca) {
+    this.marca = marca;
+  }
+  acelerar() {
+    console.log("El coche está acelerando.");
+  }
+}
+
+const miCoche = new Coche("Toyota");
+console.log(miCoche.marca); // Toyota
+miCoche.acelerar();
+```
+---
