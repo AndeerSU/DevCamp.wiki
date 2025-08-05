@@ -152,3 +152,35 @@ const sumarFlecha = (a, b) => a + b;
 
 - Sintaxis más corta y legible.
 - No tienen su propio `this`, lo que simplifica su uso en ciertos contextos.
+---
+
+# 4. Desestructuración de Variables
+
+La desestructuración (o *destructuring*) es una característica que permite extraer valores de arrays u objetos y asignarlos a nuevas variables de una forma más sencilla y directa.
+
+**Desestructuración de objetos**
+
+```javascript
+const persona = { nombre: "Carlos", edad: 30 };
+
+// Sin desestructuración
+// const nombre = persona.nombre;
+// const edad = persona.edad;
+
+// Con desestructuración
+const { nombre, edad } = persona;
+
+console.log(nombre); // Carlos
+console.log(edad);   // 30
+```
+**Desestructuración de arrays**
+```javascript
+const colores = ["rojo", "verde", "azul"];
+
+// Con desestructuración
+const [primerColor, segundoColor] = colores;
+
+console.log(primerColor); // rojo
+console.log(segundoColor); // verde
+```
+---
