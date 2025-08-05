@@ -184,3 +184,27 @@ console.log(primerColor); // rojo
 console.log(segundoColor); // verde
 ```
 ---
+
+# 5. ¿Qué es el Operador de Propagación? (`...`)
+
+El operador de propagación, o *spread operator*, se representa con tres puntos (`...`) y permite expandir los elementos de un iterable (como un array) o las propiedades de un objeto.
+
+**Ejemplo con arrays:**
+
+```javascript
+const numeros1 = [1, 2, 3];
+const numeros2 = [4, 5, 6];
+
+// Combinar arrays sin modificar los originales
+const combinados = [...numeros1, ...numeros2];
+
+console.log(combinados); // [1, 2, 3, 4, 5, 6]
+```
+**Ejemplo con objetos:**
+```javascript
+const persona = { nombre: "Laura" };
+const datos = { ...persona, edad: 28 };
+
+console.log(datos); // { nombre: "Laura", edad: 28 }
+```
+---
