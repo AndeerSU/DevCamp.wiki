@@ -117,3 +117,14 @@ edad: 25
 ```
 
 ---
+# 2. Diferencias entre `const`, `let` y `var`
+
+Estas palabras clave se usan para declarar variables en JavaScript, pero tienen diferencias cruciales en cuanto a su alcance y si pueden ser modificadas.
+
+| Palabra clave | Alcance                | Reasignación          | Redeclaración         |
+|---------------|------------------------|-----------------------|-----------------------|
+| `var`         | Global o de función    | Se puede reasignar    | Se puede redeclarar   |
+| `let`         | De bloque (`{}`)       | Se puede reasignar    | No se puede redeclarar|
+| `const`       | De bloque (`{}`)       | No se puede reasignar | No se puede redeclarar|
+
+**Recomendación:** Usa `const` por defecto y solo utiliza `let` si sabes que el valor de la variable cambiará. Evita usar `var` en código moderno.
