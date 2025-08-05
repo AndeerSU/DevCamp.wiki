@@ -115,8 +115,8 @@ for (const clave in persona) {
 nombre: Ana
 edad: 25
 ```
-
 ---
+
 # 2. Diferencias entre `const`, `let` y `var`
 
 Estas palabras clave se usan para declarar variables en JavaScript, pero tienen diferencias cruciales en cuanto a su alcance y si pueden ser modificadas.
@@ -128,3 +128,27 @@ Estas palabras clave se usan para declarar variables en JavaScript, pero tienen 
 | `const`       | De bloque (`{}`)       | No se puede reasignar | No se puede redeclarar|
 
 **Recomendación:** Usa `const` por defecto y solo utiliza `let` si sabes que el valor de la variable cambiará. Evita usar `var` en código moderno.
+---
+
+### 3. ¿Qué es una Función de Flecha?
+
+Las funciones de flecha (`=>`) son una forma más concisa de escribir funciones en JavaScript. Son especialmente útiles para funciones anónimas y tienen una forma diferente de manejar el contexto (`this`).
+
+#### Sintaxis tradicional vs. de flecha
+
+**Sintaxis tradicional:**
+
+```javascript
+function sumar(a, b) {
+  return a + b;
+}
+```
+**Función de flecha:**
+
+```javascript
+const sumarFlecha = (a, b) => a + b;
+```
+### Beneficios:
+
+- Sintaxis más corta y legible.
+- No tienen su propio `this`, lo que simplifica su uso en ciertos contextos.
