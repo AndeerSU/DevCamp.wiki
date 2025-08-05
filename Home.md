@@ -237,3 +237,33 @@ console.log(miCoche.marca); // Toyota
 miCoche.acelerar();
 ```
 ---
+
+# 7. ¿Qué es una Promesa en JavaScript?
+
+Una **Promesa** es un objeto que representa la finalización (o el fracaso) de una operación asíncrona. En lugar de detener la ejecución del código, una promesa nos permite manejar el resultado de una operación que se ejecutará en el futuro.
+
+**Estados de una Promesa:**
+
+- **pending** (pendiente): El estado inicial, la operación no ha finalizado.
+- **fulfilled** (resuelta): La operación se completó con éxito.
+- **rejected** (rechazada): La operación falló.
+
+**Ejemplo de Promesa:**
+
+```javascript
+const miPromesa = new Promise((resolve, reject) => {
+  // Simular una operación asíncrona
+  setTimeout(() => {
+    resolve("Operación exitosa!");
+  }, 2000);
+});
+
+miPromesa
+  .then(resultado => console.log(resultado))
+  .catch(error => console.log(error));
+```
+**Salida (después de 2 segundos):**
+```javascript
+Operación exitosa!
+```
+---
