@@ -267,3 +267,37 @@ miPromesa
 Operación exitosa!
 ```
 ---
+# 8. ¿Qué hacen `async` y `await` por nosotros?
+
+`async` y `await` son sintaxis que nos permiten trabajar con promesas de una forma más sencilla y legible, como si estuviéramos escribiendo código síncrono.
+
+- **`async`**: Se utiliza antes de una función para indicar que esa función siempre devolverá una promesa.
+- **`await`**: Se usa dentro de una función `async` para "esperar" a que una promesa se resuelva antes de continuar con la ejecución del código.
+
+**Ejemplo con async/await:**
+
+```javascript
+function obtenerDatos() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve("Datos obtenidos");
+    }, 2000);
+  });
+}
+
+async function procesarDatos() {
+  console.log("Iniciando...");
+  const datos = await obtenerDatos();
+  console.log(datos);
+  console.log("Proceso finalizado.");
+}
+
+procesarDatos();
+```
+**Salida:**
+```javascript
+Iniciando...
+(espera 2 segundos)
+Datos obtenidos
+Proceso finalizado.
+```
