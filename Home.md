@@ -130,7 +130,7 @@ Estas palabras clave se usan para declarar variables en JavaScript, pero tienen 
 **Recomendación:** Usa `const` por defecto y solo utiliza `let` si sabes que el valor de la variable cambiará. Evita usar `var` en código moderno.
 ---
 
-### 3. ¿Qué es una Función de Flecha?
+# 3. ¿Qué es una Función de Flecha?
 
 Las funciones de flecha (`=>`) son una forma más concisa de escribir funciones en JavaScript. Son especialmente útiles para funciones anónimas y tienen una forma diferente de manejar el contexto (`this`).
 
@@ -148,7 +148,7 @@ function sumar(a, b) {
 ```javascript
 const sumarFlecha = (a, b) => a + b;
 ```
-### Beneficios:
+#### Beneficios:
 
 - Sintaxis más corta y legible.
 - No tienen su propio `this`, lo que simplifica su uso en ciertos contextos.
