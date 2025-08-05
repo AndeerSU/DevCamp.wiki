@@ -1,117 +1,117 @@
-1. ¿Qué tipos de bucles hay en JS?
-Los bucles son estructuras de control que nos permiten repetir un bloque de código varias veces. Son esenciales para procesar listas de datos (arrays) o para realizar una tarea repetitiva.
+# 1. Tipos de Bucles en JavaScript
 
-¿Para qué se utilizan?
-Se utilizan para iterar (recorrer) sobre colecciones de datos, realizar la misma operación varias veces hasta que se cumpla una condición, o para construir estructuras de datos complejas.
+Los bucles son estructuras de control que permiten ejecutar un bloque de código de forma repetitiva. Son fundamentales para automatizar tareas y procesar colecciones de datos.
 
-Tipos de bucles más comunes:
-for
-Es el bucle más tradicional. Se usa cuando sabes de antemano cuántas veces quieres que se repita la ejecución.
+## for
 
-Sintaxis:
+**¿Para qué se usa?**  
+Es el bucle más común y se utiliza cuando conoces el número exacto de iteraciones.
 
-JavaScript
-
-for (inicializacion; condicion; expresion_final) {
-  // Código que se repite
-}
-Ejemplo:
-
-JavaScript
-
+**Sintaxis:**  
+```javascript
+for (inicialización; condición; expresión final) { ... }
+```
+**Ejemplo:**
+```javascript
+// Imprime los números del 0 al 2
 for (let i = 0; i < 3; i++) {
-  console.log(`El bucle for se ejecuta ${i + 1} veces.`);
+  console.log(i);
 }
-// Salida:
-// "El bucle for se ejecuta 1 veces."
-// "El bucle for se ejecuta 2 veces."
-// "El bucle for se ejecuta 3 veces."
-while
-Ejecuta un bloque de código mientras una condición sea verdadera. Es útil cuando no sabes exactamente cuántas veces se repetirá el bucle.
+```
+**Salida:**
+```javascript
+0
+1
+2
+```
 
-Sintaxis:
+## while
 
-JavaScript
+**¿Para qué se usa?**  
+Se repite mientras una condición sea verdadera. Ideal cuando el número de iteraciones es incierto.
 
-while (condicion) {
-  // Código que se repite
+**Sintaxis:**  
+```javascript
+while (condición) { ... }
+```
+**Ejemplo:**
+```javascript
+// Cuenta hacia atrás desde 3 hasta 1
+let contador = 3;
+while (contador > 0) {
+  console.log(contador);
+  contador--; // Sin esta línea, sería un bucle infinito
 }
-Ejemplo:
+```
+**Salida:**
+```javascript
+3
+2
+1
+```
 
-JavaScript
+## do...while
 
-let contador = 0;
-while (contador < 3) {
-  console.log(`El bucle while se ejecuta ${contador + 1} veces.`);
-  contador++;
-}
-// Salida:
-// "El bucle while se ejecuta 1 veces."
-// "El bucle while se ejecuta 2 veces."
-// "El bucle while se ejecuta 3 veces."
-do...while
-Similar a while, pero garantiza que el bloque de código se ejecute al menos una vez, ya que la condición se evalúa al final.
+**¿Para qué se usa?**  
+Similar a `while`, pero garantiza que el código se ejecute al menos una vez antes de verificar la condición.
 
-Sintaxis:
-
-JavaScript
-
-do {
-  // Código que se repite
-} while (condicion);
-Ejemplo:
-
-JavaScript
-
+**Sintaxis:**  
+```javascript
+do { ... } while (condición);
+```
+**Ejemplo:**
+```javascript
 let numero = 5;
 do {
-  console.log(`El número es ${numero}`);
-  numero++;
-} while (numero < 3); // La condición es falsa, pero el bucle se ejecuta una vez.
-// Salida: "El número es 5"
-for...of
-Es la forma moderna de iterar sobre elementos de colecciones iterables (arrays, cadenas, mapas, etc.).
+  console.log("Este mensaje se imprime al menos una vez.");
+} while (numero < 3);
+```
+**Salida:**
+```javascript
+Este mensaje se imprime al menos una vez.
+```
 
-Sintaxis:
+## for...of
 
-JavaScript
+**¿Para qué se usa?**  
+La forma moderna de iterar sobre los elementos de colecciones iterables como arrays, strings, etc.
 
-for (variable of iterable) {
-  // Código para cada elemento
-}
-Ejemplo:
-
-JavaScript
-
-const frutas = ["manzana", "pera", "kiwi"];
+**Sintaxis:**  
+```javascript
+for (elemento of iterable) { ... }
+```
+**Ejemplo:**
+```javascript
+const frutas = ["Manzana", "Pera", "Uva"];
 for (const fruta of frutas) {
-  console.log(`Me gusta la ${fruta}.`);
+  console.log(fruta);
 }
-// Salida:
-// "Me gusta la manzana."
-// "Me gusta la pera."
-// "Me gusta la kiwi."
-for...in
-Se utiliza para iterar sobre las propiedades enumerables de un objeto. No es recomendable para arrays.
+```
+**Salida:**
+```javascript
+Manzana
+Pera
+Uva
+```
 
-Sintaxis:
+## for...in
 
-JavaScript
+**¿Para qué se usa?**  
+Para iterar sobre las propiedades de un objeto. No es la opción recomendada para arrays.
 
-for (propiedad in objeto) {
-  // Código para cada propiedad
+**Sintaxis:**  
+```javascript
+for (propiedad in objeto) { ... }
+```
+**Ejemplo:**
+```javascript
+const persona = { nombre: "Ana", edad: 25 };
+for (const clave in persona) {
+  console.log(clave + ": " + persona[clave]);
 }
-Ejemplo:
-
-JavaScript
-
-const persona = {
-  nombre: "Ana",
-  edad: 30
-};
-for (const propiedad in persona) {
-  console.log(`${propiedad}: ${persona[propiedad]}`);
-}
-// Salida:
-// "nombre: Ana"
-// "edad: 30"
+```
+**Salida:**
+```javascript
+nombre: Ana
+edad: 25
+```
