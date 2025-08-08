@@ -204,27 +204,33 @@ console.log(primerColor); // Salida: rojo
 ```
 ---
 
-# 5. ¿Qué es el Operador de Propagación? (`...`)
+# 5. ¿Qué hace el operador de extensión en JS?
 
-El operador de propagación, o *spread operator*, se representa con tres puntos (`...`) y permite expandir los elementos de un iterable (como un array) o las propiedades de un objeto.
+El operador de extensión, o *spread operator*, se representa con tres puntos (`...`) y permite expandir los elementos de un iterable (como un array) o las propiedades de un objeto.
 
-**Ejemplo con arrays:**
-
+**¿Para qué se utiliza?**
+* **Copiar arrays y objetos:** Crea una copia superficial (shallow copy) de un array u objeto, evitando modificar el original.
 ```javascript
-const numeros1 = [1, 2, 3];
-const numeros2 = [4, 5, 6];
-
-// Combinar arrays sin modificar los originales
-const combinados = [...numeros1, ...numeros2];
-
-console.log(combinados); // [1, 2, 3, 4, 5, 6]
+const original = [1, 2, 3];
+const copia = [...original];
+copia.push(4);
+console.log(original); // Salida: [1, 2, 3]
+console.log(copia);    // Salida: [1, 2, 3, 4]
 ```
-**Ejemplo con objetos:**
+* **Combinar arrays:** Une fácilmente varios arrays en uno nuevo.
 ```javascript
-const persona = { nombre: "Laura" };
-const datos = { ...persona, edad: 28 };
-
-console.log(datos); // { nombre: "Laura", edad: 28 }
+const array1 = [1, 2];
+const array2 = [3, 4];
+const combinado = [...array1, ...array2];
+console.log(combinado); // Salida: [1, 2, 3, 4]
+```
+* **Pasar elementos de un array como argumentos de una función:** 
+```javascript
+function sumar(a, b, c) {
+  return a + b + c;
+}
+const numeros = [1, 2, 3];
+console.log(sumar(...numeros)); // Salida: 6
 ```
 ---
 
