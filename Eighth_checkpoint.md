@@ -1,12 +1,10 @@
-### 1. Tipos de bucles en JavaScript
+# 1. Tipos de bucles en JavaScript
 
 Los bucles son estructuras de control que nos permiten repetir un bloque de código. Son esenciales para automatizar tareas, como recorrer una lista de elementos o realizar una acción hasta que se cumpla una condición.
 
 #### ¿Por qué se usan los bucles?
 
 Imagina que tienes una lista de 50 nombres y quieres imprimir cada uno en la consola. Sin bucles, tendrías que escribir `console.log()` 50 veces. Con un bucle, lo haces con unas pocas líneas de código. Esto no solo ahorra tiempo, sino que hace tu código más dinámico y fácil de mantener.
-
----
 
 ## Tipos de bucles
 
@@ -147,7 +145,7 @@ const miObjeto = { nombre: 'Ander' };
 miObjeto.nombre = 'Juan'; // Esto es válido
 // miObjeto = { nombre: 'Pedro' }; // Esto es un error
 ```
-**Recomendación:** Usa `const` por defecto y solo utiliza `let` si sabes que el valor de la variable cambiará. Evita usar `var` en código moderno.
+**Recomendación:**Usa `const` por defecto y solo utiliza `let` si sabes que el valor de la variable cambiará. Evita usar `var` en código moderno.
 ---
 
 # 3. ¿Qué es una Función de Flecha?
