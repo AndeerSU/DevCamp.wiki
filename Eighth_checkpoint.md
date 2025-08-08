@@ -145,7 +145,7 @@ const miObjeto = { nombre: 'Ander' };
 miObjeto.nombre = 'Juan'; // Esto es válido
 // miObjeto = { nombre: 'Pedro' }; // Esto es un error
 ```
-**Recomendación:**Usa `const` por defecto y solo utiliza `let` si sabes que el valor de la variable cambiará. Evita usar `var` en código moderno.
+* **Recomendación:** Usa `const` por defecto y solo utiliza `let` si sabes que el valor de la variable cambiará. Evita usar `var` en código moderno.
 ---
 
 # 3. ¿Qué es una Función de Flecha?
