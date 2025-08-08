@@ -152,54 +152,55 @@ miObjeto.nombre = 'Juan'; // Esto es válido
 
 Las funciones de flecha (`=>`) son una forma más concisa de escribir funciones en JavaScript. Son especialmente útiles para funciones anónimas y tienen una forma diferente de manejar el contexto (`this`).
 
-#### Sintaxis tradicional vs. de flecha
-
-**Sintaxis tradicional:**
-
+**Sintaxis:**
+* **Sintaxis básica:**
 ```javascript
-function sumar(a, b) {
-  return a + b;
-}
+const saludar = (nombre) => {
+  return `Hola, ${nombre}`;
+};
 ```
-**Función de flecha:**
-
+* **Sintaxis abreviada (para una sola expresión):**
 ```javascript
-const sumarFlecha = (a, b) => a + b;
+const saludar = nombre => `Hola, ${nombre}`;
 ```
-#### Beneficios:
+Si solo hay un parámetro, los paréntesis son opcionales. Si el cuerpo de la función es una sola línea, la palabra clave `return` también es opcional.
 
-- Sintaxis más corta y legible.
-- No tienen su propio `this`, lo que simplifica su uso en ciertos contextos.
+**¿Por qué se utiliza?**
+* **Sintaxis más limpia:** Hacen el código más legible y corto.
+* **Manejo de `this`:** A diferencia de las funciones tradicionales, las funciones de flecha no crean su propio contexto `this`. En su lugar, heredan el `this` del ámbito en el que fueron creadas, lo que resuelve muchos problemas comunes en la programación orientada a objetos.
 ---
 
-# 4. Desestructuración de Variables
+# 4. ¿Qué es la deconstrucción de variables?
 
 La desestructuración (o *destructuring*) es una característica que permite extraer valores de arrays u objetos y asignarlos a nuevas variables de una forma más sencilla y directa.
 
-**Desestructuración de objetos**
-
+**Deconstrucción de objetos**
+* **Sin deconstrucción:**
 ```javascript
-const persona = { nombre: "Carlos", edad: 30 };
-
-// Sin desestructuración
-// const nombre = persona.nombre;
-// const edad = persona.edad;
-
-// Con desestructuración
-const { nombre, edad } = persona;
-
-console.log(nombre); // Carlos
-console.log(edad);   // 30
+const usuario = { nombre: 'Ana', edad: 25 };
+const nombre = usuario.nombre;
+const edad = usuario.edad;
+console.log(nombre); // Salida: Ana
 ```
-**Desestructuración de arrays**
+* **Con deconstrucción:**
 ```javascript
-const colores = ["rojo", "verde", "azul"];
-
-// Con desestructuración
+const usuario = { nombre: 'Ana', edad: 25 };
+const { nombre, edad } = usuario;
+console.log(nombre); // Salida: Ana
+```
+**Deconstrucción de arrays:**
+* **Sin deconstrucción:**
+```javascript
+const colores = ['rojo', 'verde', 'azul'];
+const primerColor = colores[0];
+const segundoColor = colores[1];
+console.log(primerColor); // Salida: rojo
+```
+* **Con deconstrucción:**
+```javascript
+const colores = ['rojo', 'verde', 'azul'];
 const [primerColor, segundoColor] = colores;
-
-console.log(primerColor); // rojo
-console.log(segundoColor); // verde
+console.log(primerColor); // Salida: rojo
 ```
 ---
 
