@@ -234,95 +234,152 @@ console.log(sumar(...numeros)); // Salida: 6
 ```
 ---
 
-# 6. Programación Orientada a Objetos (POO)
+# 6. ¿Qué es la Programación Orientada a Objetos (POO)?
 
-La POO es un paradigma de programación que organiza el código en torno a objetos. Un objeto es una entidad que combina datos (*propiedades*) y comportamientos (*métodos*). JavaScript, aunque no es puramente un lenguaje orientado a objetos, utiliza prototipos para emular este comportamiento.
+La **Programación Orientada a Objetos (POO)** es un modelo de programación que organiza el código alrededor de **objetos**, que son entidades que combinan datos (*propiedades*) y las funciones que operan sobre esos datos (*métodos*).
 
-**Conceptos clave:**
+### Conceptos clave
 
-- **Clase**: Una plantilla para crear objetos. Define las propiedades y métodos comunes.
-- **Objeto**: Una instancia de una clase.
-- **Propiedades**: Las características o datos que describen a un objeto (ej. `color`, `tamaño`).
-- **Métodos**: Las acciones o comportamientos que un objeto puede realizar (ej. `moverse()`, `hablar()`).
+**Clase:** Es una plantilla o "plano" para crear objetos. Define la estructura (propiedades y métodos) que tendrán los objetos creados a partir de ella.  
+  * *Ejemplo*: La clase `Coche` define que todos los coches tienen `marca`, `modelo` y pueden `acelerar()`.
 
-**Ejemplo de Clase en JavaScript:**
+**Objeto:** Es una instancia concreta de una clase. Cada objeto tiene sus propios valores para las propiedades.  
+  * *Ejemplo*: `miCoche` es un objeto de la clase `Coche` con `marca: 'Ford'` y `modelo: 'Mustang'`.
+
+**Propiedades:** Son las variables que describen el estado de un objeto.
+
+**Métodos:** Son las funciones que definen el comportamiento de un objeto.
+
+### Ejemplo práctico
 
 ```javascript
 class Coche {
-  constructor(marca) {
+  // El constructor es un método especial para inicializar el objeto
+  constructor(marca, modelo, color) {
     this.marca = marca;
+    this.modelo = modelo;
+    this.color = color;
   }
-  acelerar() {
-    console.log("El coche está acelerando.");
+  
+  // Un método para describir el coche
+  describir() {
+    console.log(`Este coche es un ${this.marca} ${this.modelo} de color ${this.color}.`);
   }
 }
 
-const miCoche = new Coche("Toyota");
-console.log(miCoche.marca); // Toyota
-miCoche.acelerar();
+// Crear instancias de la clase Coche (objetos)
+const miCoche = new Coche('Ford', 'Mustang', 'Rojo');
+const cocheDeAna = new Coche('Tesla', 'Model 3', 'Blanco');
+
+miCoche.describir(); // Salida: Este coche es un Ford Mustang de color Rojo.
+cocheDeAna.describir(); // Salida: Este coche es un Tesla Model 3 de color Blanco.
 ```
+### Beneficios de la POO
+* **Modularidad y organización:** El código se divide en objetos lógicos y reutilizables.
+* **Reutilización de código:** A través de la herencia, puedes crear una nueva clase que herede las propiedades y métodos de una clase existente.
 ---
 
-# 7. ¿Qué es una Promesa en JavaScript?
+# 7. ¿Qué es una promesa en JavaScript?
 
 Una **Promesa** es un objeto que representa la finalización (o el fracaso) de una operación asíncrona. En lugar de detener la ejecución del código, una promesa nos permite manejar el resultado de una operación que se ejecutará en el futuro.
 
-**Estados de una Promesa:**
+### ¿Por qué se usan?
 
-- **pending** (pendiente): El estado inicial, la operación no ha finalizado.
-- **fulfilled** (resuelta): La operación se completó con éxito.
-- **rejected** (rechazada): La operación falló.
+En JavaScript, muchas operaciones (como las peticiones a una API o la lectura de un archivo) no ocurren al instante. En lugar de esperar a que terminen, el código sigue ejecutándose. Esto es la **asincronía**.  
+Las promesas nos ayudan a manejar el resultado de estas operaciones de una manera ordenada, evitando el *"callback hell"* (anidar múltiples funciones de retorno).
 
-**Ejemplo de Promesa:**
+### Estados de una promesa
+
+Una promesa puede estar en uno de estos tres estados:
+
+* **pending** (*pendiente*): El estado inicial. La operación aún no ha finalizado.
+* **fulfilled** (*resuelta*): La operación se completó con éxito. El resultado está disponible.
+* **rejected** (*rechazada*): La operación falló. Se devuelve un error.
+
+### ¿Cómo se usan?
+
+Se usa el método `.then()` para procesar el resultado de una promesa exitosa y `.catch()` para manejar cualquier error.
+
+**Ejemplo:**
 
 ```javascript
-const miPromesa = new Promise((resolve, reject) => {
-  // Simular una operación asíncrona
-  setTimeout(() => {
-    resolve("Operación exitosa!");
-  }, 2000);
-});
+function obtenerDatosDelServidor() {
+  return new Promise((resolve, reject) => {
+    // Simulación de una operación asíncrona (ej. una petición a una API)
+    setTimeout(() => {
+      const datos = { id: 1, mensaje: '¡Hola desde la API!' };
+      const exito = true;
 
-miPromesa
-  .then(resultado => console.log(resultado))
-  .catch(error => console.log(error));
+      if (exito) {
+        resolve(datos); // Se resuelve la promesa con los datos
+      } else {
+        reject(new Error("Error al obtener los datos.")); // Se rechaza con un error
+      }
+    }, 2000); // 2 segundos de espera
+  });
+}
+
+// Usar la promesa
+obtenerDatosDelServidor()
+  .then(datos => {
+    console.log("Datos recibidos:", datos.mensaje);
+  })
+  .catch(error => {
+    console.error("Algo salió mal:", error.message);
+  });
 ```
-**Salida (después de 2 segundos):**
-```javascript
-Operación exitosa!
-```
+**Funcionamiento:**
+La función `obtenerDatosDelServidor()` devuelve una promesa.
+* `.then()` espera a que la promesa se resuelva (`resolve`) y maneja el resultado.
+* `.catch()` espera a que se rechace (`reject`) y maneja el error.
+
 ---
 # 8. ¿Qué hacen `async` y `await` por nosotros?
 
 `async` y `await` son sintaxis que nos permiten trabajar con promesas de una forma más sencilla y legible, como si estuviéramos escribiendo código síncrono.
 
-- **`async`**: Se utiliza antes de una función para indicar que esa función siempre devolverá una promesa.
-- **`await`**: Se usa dentro de una función `async` para "esperar" a que una promesa se resuelva antes de continuar con la ejecución del código.
+### ¿Cómo funcionan?
 
-**Ejemplo con async/await:**
+* **`async`**: Se coloca antes de una función para indicar que esta función siempre devolverá una promesa.
+* **`await`**: Solo puede usarse dentro de una función `async`. Pausa la ejecución de la función hasta que la promesa que está "esperando" se resuelva o se rechace.
+
+### Beneficios clave
+
+* **Legibilidad**: Elimina la necesidad de encadenar múltiples `.then()`, haciendo el código más lineal y comprensible.
+* **Manejo de errores**: Puedes usar los bloques `try...catch` para manejar errores de una forma mucho más natural y familiar.
+
+### Ejemplo (revisando la promesa anterior)
 
 ```javascript
-function obtenerDatos() {
+function obtenerDatosDelServidor() {
   return new Promise(resolve => {
     setTimeout(() => {
-      resolve("Datos obtenidos");
+      resolve("¡Hola desde la API!");
     }, 2000);
   });
 }
 
+// Usando async/await
 async function procesarDatos() {
-  console.log("Iniciando...");
-  const datos = await obtenerDatos();
-  console.log(datos);
-  console.log("Proceso finalizado.");
+  try {
+    console.log("Iniciando la petición...");
+    
+    // 'await' pausa la ejecución aquí hasta que la promesa se resuelva
+    const mensaje = await obtenerDatosDelServidor(); 
+    
+    console.log("Mensaje recibido:", mensaje);
+    
+  } catch (error) {
+    // Si la promesa se rechaza, el error se captura aquí
+    console.error("Hubo un error:", error);
+  }
 }
 
 procesarDatos();
 ```
-**Salida:**
+### Salida:
 ```javascript
-Iniciando...
-(espera 2 segundos)
-Datos obtenidos
-Proceso finalizado.
+Iniciando la petición...
+(despues de 2 segundos)
+Mensaje recibido: ¡Hola desde la API!
 ```
